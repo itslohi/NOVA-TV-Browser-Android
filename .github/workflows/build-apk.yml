@@ -29,8 +29,20 @@ jobs:
       - name: Unzip the project
         run: unzip -q -o "$(ls NOVA-TV-Browser-v1.1*.zip | head -1)"
 
+      - name: Point Gradle at a mirror that does not rate-limit
+        run: |
+          f=NovaTVBrowser/settings.gradle
+          sed -i "s|mavenCentral()|maven { url 'https://maven-central.storage-download.googleapis.com/maven2/' }; mavenCentral()|g" "$f"
+          cat "$f"
+
       - name: Build debug APK
-        run: gradle --no-daemon -p NovaTVBrowser :app:assembleDebug
+        run: |
+          for attempt in 1 2 3; do
+            if gradle --no-daemon -p NovaTVBrowser :app:assembleDebug; then exit 0; fi
+            echo "attempt $attempt failed, retrying in 30s"
+            sleep 30
+          done
+          exit 1
 
       - uses: actions/upload-artifact@v4
         with:
