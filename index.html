@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <meta name="theme-color" content="#090c13" />
+  <title>NOVA TV Browser</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Main navigation">
+      <div class="brand"><div class="brand-mark">N</div><div><strong>NOVA</strong><small>TV BROWSER</small></div></div>
+      <nav id="nav">
+        <button class="nav-item active" data-page="home"><span>⌂</span>Home</button>
+        <button class="nav-item" data-page="discover"><span>✦</span>Discover</button>
+        <button class="nav-item" data-page="apps"><span>▦</span>Apps</button>
+        <button class="nav-item" data-page="bookmarks"><span>☆</span>Bookmarks</button>
+        <button class="nav-item" data-page="history"><span>◷</span>History</button>
+        <button class="nav-item" data-action="tabs"><span>▣</span>Active tabs</button>
+      </nav>
+      <div class="sidebar-bottom"><button class="nav-item" data-page="settings"><span>⚙</span>Settings</button><div class="sidebar-note">Made for the big screen</div></div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="page-heading"><span class="eyebrow">YOUR BIG-SCREEN WEB</span><h1 id="pageTitle">Explore</h1></div>
+        <form id="searchForm" class="search-box">
+          <span>⌕</span><input id="searchInput" type="text" autocomplete="off" placeholder="Search the web or enter an address" aria-label="Search or enter website address" />
+          <button class="search-submit" type="submit">Search</button>
+        </form>
+      </header>
+
+      <section class="page active" id="page-home">
+        <section class="hero-card">
+          <div class="hero-glow"></div><div class="hero-copy">
+            <span class="pill">A NEW WAY TO BROWSE</span>
+            <h2>The web.<br/><em>In a better view.</em></h2>
+            <p>A calmer, smarter browsing experience designed for your television.</p>
+            <div class="hero-actions"><button class="primary-btn" data-action="browse">Start browsing <b>→</b></button><button class="ghost-btn" data-page="apps">Explore apps</button></div>
+          </div>
+          <div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="glass-card card-back"></div><div class="glass-card card-front"><div class="mini-top"><i></i><i></i><i></i></div><div class="mini-lines"></div><div class="mini-image"></div><div class="mini-bottom"></div></div><div class="hero-star">✦</div></div>
+          <div class="hero-index">01 <span>/ 03</span></div>
+        </section>
+
+        <section class="content-row">
+          <div class="row-title"><div><span class="eyebrow">HAND-PICKED</span><h3>Trailer spotlight</h3></div><span class="row-hint">Select a title to find its trailer</span></div>
+          <div class="poster-row" id="trailerRow"></div>
+        </section>
+        <section class="content-row">
+          <div class="row-title"><div><span class="eyebrow">QUICK ACCESS</span><h3>Your web shortcuts</h3></div><button class="text-btn" data-page="apps">View all apps →</button></div>
+          <div class="shortcut-row" id="homeShortcuts"></div>
+        </section>
+        <footer class="footer-note">NOVA is a browser, not a streaming service. Content availability depends on each website.</footer>
+      </section>
+
+      <section class="page" id="page-discover">
+        <div class="section-intro"><span class="eyebrow">FIND SOMETHING NEW</span><h2>Discover</h2><p>Curated movie and anime trailer searches. Titles are editable in <code>curated-content.js</code>.</p></div>
+        <div class="filter-pills"><button class="filter-chip selected" data-filter="all">All picks</button><button class="filter-chip" data-filter="movie">Movies</button><button class="filter-chip" data-filter="anime">Anime</button></div>
+        <div class="discover-grid" id="discoverGrid"></div>
+      </section>
+
+      <section class="page" id="page-apps">
+        <div class="section-intro"><span class="eyebrow">YOUR TV, YOUR CHOICES</span><h2>Apps</h2><p>Launch installed TV apps or open your favourite websites inside NOVA.</p></div>
+        <div class="row-title app-row-title"><div><span class="eyebrow">ANDROID TV</span><h3>Installed apps</h3></div><button class="text-btn" id="refreshApps">Refresh list ↻</button></div>
+        <div id="installedApps" class="app-grid"><div class="empty-state">Open this section on Android TV to load installed apps.</div></div>
+        <div class="row-title app-row-title"><div><span class="eyebrow">WEB SHORTCUTS</span><h3>Website apps</h3></div><button class="text-btn" id="addShortcut">＋ Add website</button></div>
+        <div id="websiteApps" class="app-grid"></div>
+      </section>
+
+      <section class="page" id="page-bookmarks"><div class="section-intro"><span class="eyebrow">SAVED FOR LATER</span><h2>Bookmarks</h2><p>Your favourite websites, ready for the big screen.</p></div><div id="bookmarkList" class="list-grid"></div></section>
+      <section class="page" id="page-history"><div class="section-intro"><span class="eyebrow">RECENTLY VISITED</span><h2>History</h2><p>Pages you've opened in this browser on this device.</p></div><div class="list-actions"><button class="text-btn" id="clearHistory">Clear history</button></div><div id="historyList" class="list-grid"></div></section>
+      <section class="page" id="page-settings">
+        <div class="section-intro"><span class="eyebrow">MAKE IT YOURS</span><h2>Settings</h2><p>Personalize your NOVA experience.</p></div>
+        <div class="settings-grid">
+          <article class="setting-card"><div class="setting-icon">⌕</div><div><h3>Search engine</h3><p>Choose the search provider used for typed queries.</p><select id="searchEngine"><option value="google">Google</option><option value="bing">Bing</option><option value="duck">DuckDuckGo</option></select></div></article>
+          <article class="setting-card"><div class="setting-icon">✦</div><div><h3>TMDB integration slot</h3><p>Optional API key for live trending content. Keep it private if sharing your project.</p><input id="tmdbKey" type="password" placeholder="Enter TMDB API key (optional)"/><button id="saveTmdb" class="small-btn">Save key</button><small id="tmdbStatus">Curated content is currently active.</small></div></article>
+          <article class="setting-card"><div class="setting-icon">◐</div><div><h3>Appearance</h3><p>NOVA currently uses its default cinematic dark theme.</p><span class="setting-value">Dark · Midnight blue</span></div></article>
+          <article class="setting-card"><div class="setting-icon">◎</div><div><h3>Remote controls</h3><p>Use the D-pad to move focus. Press MENU while browsing a page to toggle pointer mode.</p><span class="setting-value">D-pad + OK + BACK + MENU</span></div></article>
+        </div>
+        <div class="about-line">NOVA TV Browser <span>Version 0.1.0 · Early access build</span></div>
+      </section>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="curated-content.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
